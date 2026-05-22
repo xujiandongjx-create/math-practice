@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>六年级算术练习 | 数学小能手</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f7ff;
+            font-family: system-ui, 'Segoe UI', 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            padding: 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #1e2f3e;
+        }
+
+        .card {
+            max-width: 680px;
+            width: 100%;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #2b5c8a 0%, #1e3e5a 100%);
+            padding: 1.5rem 2rem 1.8rem 2rem;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .hero .sub {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .math-illustration {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .math-svg {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 60px;
+            padding: 0.3rem 0.8rem;
+            backdrop-filter: blur(2px);
+        }
+
+        .content {
+            padding: 2rem 1.8rem 2.2rem 1.8rem;
+        }
+
+        .question-area {
+            background: #fefce8;
+            border-radius: 1.8rem;
+            padding: 1.8rem 1.2rem;
+            text-align: center;
+            margin-bottom: 1.8rem;
+            box-shadow: inset 0 1px 4px #e9e5c0, 0 4px 10px rgba(0, 0, 0, 0.02);
+            border: 1px solid #fff3cf;
+        }
+
+        .question-text {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #2c3e4e;
+            word-break: break-word;
+            background: #ffffffd9;
+            padding: 0.6rem 0.8rem;
+            border-radius: 1.5rem;
+            display: inline-block;
+            max-width: 100%;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            font-size: 1.3rem;
+            text-align: center;
+            border: 2px solid #cbdbe6;
+            border-radius: 2rem;
+            background: white;
+            font-weight: 500;
+            transition: 0.2s;
+            outline: none;
+            font-family: monospace, 'Courier New', system-ui;
+        }
+
+        .answer-input:focus {
+            border-color: #2b5c8a;
+            box-shadow: 0 0 0 3px rgba(43, 92, 138, 0.2);
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        button {
+            background: #ffffff;
+            border: none;
+            padding: 0.7rem 1.6rem;
+            border-radius: 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-check {
+            background: #2b5c8a;
+            color: white;
+            border: 1px solid #1e4668;
+        }
+
+        .btn-check:hover {
+            background: #1e4668;
+            transform: scale(0.97);
+        }
+
+        .btn-next {
+            background: #f0b429;
+            color: #2d2b1f;
+            border: 1px solid #e0a020;
+        }
+
+        .btn-next:hover {
+            background: #e0a020;
+            transform: scale(0.97);
+        }
+
+        .feedback {
+            margin-top: 1.2rem;
+            padding: 1rem;
+            background: #f9f9fc;
+            border-radius: 1.5rem;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 500;
+            border-left: 6px solid #2b5c8a;
+            transition: 0.2s;
+        }
+
+        .score-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1rem;
+            background: #eef3fa;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1a3b4e;
+        }
+
+        .score-number {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: #1f4e6e;
+            color: white;
+            padding: 0.1rem 0.8rem;
+            border-radius: 2rem;
+            margin-left: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #7d8e9f;
+            padding-top: 1rem;
+        }
+
+        @media (max-width: 550px) {
+            body {
+                padding: 0.8rem;
+            }
+            .question-text {
+                font-size: 1.4rem;
+            }
+            .hero h1 {
+                font-size: 1.4rem;
+            }
+            .content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="hero">
+        <h1>📐 六年级算术训练营 ✨</h1>
+        <div class="sub">分数·百分数·方程·比例 | 每日一练</div>
+        <div class="math-illustration">
+            <div class="math-svg">
+                <svg width="70" height="36" viewBox="0 0 100 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="5" y="10" width="18" height="18" fill="#FFD966" stroke="#FFB347" stroke-width="1.5" rx="3"/>
+                    <text x="12" y="25" font-size="14" fill="#5a3e1b" font-weight="bold">+</text>
+                    <rect x="35" y="10" width="18" height="18" fill="#FFB347" stroke="#E69500" stroke-width="1.5" rx="3"/>
+                    <text x="42" y="25" font-size="14" fill="#ffffff" font-weight="bold">−</text>
+                    <rect x="65" y="10" width="18" height="18" fill="#80BFFF" stroke="#2E75B6" stroke-width="1.5" rx="3"/>
+                    <text x="72" y="25" font-size="14" fill="#ffffff" font-weight="bold">×</text>
+                </svg>
+            </div>
+            <div class="math-svg">
+                <svg width="70" height="36" viewBox="0 0 90 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="20" r="12" fill="#FFC8A2" stroke="#D97941" stroke-width="1.2"/>
+                    <text x="15" y="25" font-size="12" fill="#6b2e00">π</text>
+                    <path d="M48 12 L62 28 L48 28 Z" fill="#B0D9FF" stroke="#3377AA" stroke-width="1.2"/>
+                    <text x="52" y="25" font-size="12" fill="#0a3146">r</text>
+                </svg>
+            </div>
+            <div class="math-svg">
+                <svg width="70" height="36" viewBox="0 0 80 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <text x="12" y="25" font-size="20" fill="#F9E45B" font-weight="bold" stroke="#aa8323" stroke-width="0.5">1/2</text>
+                    <text x="45" y="25" font-size="18" fill="#A6D8FF" font-weight="bold">= 0.5</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="score-area">
+            <span>🏆 已答对数</span>
+            <span class="score-number" id="scoreCount">0</span>
+        </div>
+
+        <div class="question-area">
+            <div class="question-text" id="questionText">
+                加载题目中...
+            </div>
+        </div>
+
+        <div class="input-group">
+            <input type="text" id="answerInput" class="answer-input" placeholder="输入你的答案 (数字 / 小数)" autocomplete="off">
+            <div class="button-group">
+                <button id="checkBtn" class="btn-check">✓ 验算答案</button>
+                <button id="nextBtn" class="btn-next">⟳ 下一题</button>
+            </div>
+        </div>
+
+        <div class="feedback" id="feedbackMsg">
+            ✏️ 输入答案后点击“验算答案”，试试身手吧！
+        </div>
+        <footer>
+            🌟 小学六年级必备 | 随机算术题 (分数、百分数、方程、比例) 答案均为准确值
+        </footer>
+    </div>
+</div>
+
+<script>
+    // ---------- 完全修正版：比例题保证整数答案，所有题目答案精确 ----------
+    let currentQuestion = { text: "", answer: 0 };
+    let currentScore = 0;
+    let isAnsweredCorrect = false;
+
+    const questionTextEl = document.getElementById("questionText");
+    const answerInput = document.getElementById("answerInput");
+    const checkBtn = document.getElementById("checkBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const feedbackMsg = document.getElementById("feedbackMsg");
+    const scoreCountSpan = document.getElementById("scoreCount");
+
+    function formatNumberForDisplay(num) {
+        if (Math.abs(num - Math.round(num)) < 1e-8) return Math.round(num).toString();
+        return parseFloat(num.toFixed(4)).toString();
+    }
+
+    function randomInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function randomDecimal(digits = 1) {
+        let base = randomInt(1, 99);
+        if (digits === 1) return parseFloat((base / 10).toFixed(1));
+        return parseFloat((base / 100).toFixed(2));
+    }
+
+    // 1. 百分数题
+    function generatePercentQuestion() {
+        let base = randomInt(20, 200);
+        let percent = randomInt(10, 95);
+        let answer = parseFloat((base * percent / 100).toFixed(2));
+        return { text: `📊 求 ${base} 的 ${percent}% 是多少？`, answer };
+    }
+
+    // 2. 整数混合运算
+    function generateMixedOperation() {
+        let type = randomInt(1, 3);
+        let a, b, c, d, answer;
+        if (type === 1) {
+            a = randomInt(5, 25); b = randomInt(3, 20); c = randomInt(2, 12); d = randomInt(1, 30);
+            answer = (a + b) * c - d;
+            return { text: `🧮 计算: (${a} + ${b}) × ${c} - ${d} = ?`, answer };
+        } else if (type === 2) {
+            a = randomInt(8, 40); b = randomInt(2, 15); c = randomInt(2, 10); d = randomInt(1, 18);
+            answer = a * (b - c) + d;
+            return { text: `🧮 计算: ${a} × (${b} - ${c}) + ${d} = ?`, answer };
+        } else {
+            a = randomInt(12, 50); b = randomInt(4, 20); c = randomInt(2, 8);
+            answer = (a - b) * c;
+            return { text: `🧮 计算: (${a} - ${b}) × ${c} = ?`, answer };
+        }
+    }
+
+    // 3. 简单方程 (整数解)
+    function generateEquation() {
+        let type = randomInt(1, 2);
+        let a = randomInt(2, 10);
+        let b = randomInt(2, 25);
+        let answer = randomInt(1, 15);
+        let c;
+        if (type === 1) {
+            c = a * answer + b;
+            return { text: `📐 解方程: ${a}x + ${b} = ${c} ，求 x = ?`, answer };
+        } else {
+            c = a * answer - b;
+            return { text: `📐 解方程: ${a}x - ${b} = ${c} ，求 x = ?`, answer };
+        }
+    }
+
+    // 4. 比例题 —— 修正版：保证答案一定是整数
+    function generateProportion() {
+        // 形式 a : b = c : x  => x = (b * c) / a ，需要整除
+        let a, b, c, answer;
+        let maxAttempts = 20;
+        for (let attempt = 0; attempt < maxAttempts; attempt++) {
+            a = randomInt(2, 12);
+            b = randomInt(2, 15);
+            c = randomInt(2, 20);
+            let product = b * c;
+            if (product % a === 0) {
+                answer = product / a;
+                if (answer > 0 && answer <= 100) { // 限制答案范围，避免过大
+                    return { text: `📏 比例解: ${a} : ${b} = ${c} : x ，求 x = ?`, answer: Math.round(answer) };
+                }
+            }
+        }
+        // 保底（极少情况）：使用简单已知整除组合 2:3=4:x -> x=6
+        return { text: `📏 比例解: 2 : 3 = 4 : x ，求 x = ?`, answer: 6 };
+    }
+
+    // 5. 小数乘除 (有限小数)
+    function generateDecimalCalc() {
+        let mode = randomInt(1, 2);
+        if (mode === 1) {
+            let kind = randomInt(1, 2);
+            if (kind === 1) {
+                let x = randomDecimal(1);
+                let y = randomDecimal(1);
+                let answer = parseFloat((x * y).toFixed(2));
+                return { text: `🔢 计算小数乘法: ${x} × ${y} = ?`, answer };
+            } else {
+                let x = randomDecimal(1);
+                let y = randomInt(2, 18);
+                let answer = parseFloat((x * y).toFixed(2));
+                return { text: `🔢 计算: ${x} × ${y} = ?`, answer };
+            }
+        } else {
+            let divisor = randomDecimal(1);
+            let quotient = randomInt(2, 12);
+            if (randomInt(1, 2) === 2) quotient = parseFloat((randomInt(10, 30) / 10).toFixed(1));
+            let dividend = parseFloat((divisor * quotient).toFixed(2));
+            let answer = parseFloat(quotient.toFixed(2));
+            return { text: `➗ 小数除法: ${dividend} ÷ ${divisor} = ?`, answer };
+        }
+    }
+
+    // 6. 分数与小数互转 (分母只含2,5因子，有限小数)
+    function generateFractionToDecimal() {
+        let type = randomInt(1, 3);
+        if (type === 1) {
+            let numerator = randomInt(1, 9);
+            let denominatorArr = [2,4,5,8,10,20,25];
+            let denominator = denominatorArr[randomInt(0, denominatorArr.length-1)];
+            let answer = parseFloat((numerator / denominator).toFixed(3));
+            return { text: `🧪 分数化小数: ${numerator}/${denominator} = ? (小数形式)`, answer };
+        } else if (type === 2) {
+            let denomList = [2,4,5,10,20];
+            let d1 = denomList[randomInt(0, denomList.length-1)];
+            let d2 = denomList[randomInt(0, denomList.length-1)];
+            let n1 = randomInt(1, d1-1);
+            let n2 = randomInt(1, d2-1);
+            let sum = n1/d1 + n2/d2;
+            let answer = parseFloat(sum.toFixed(3));
+            return { text: `🧪 分数加法: ${n1}/${d1} + ${n2}/${d2} = ? (小数)`, answer };
+        } else {
+            let percent = randomInt(10, 90);
+            let answer = percent / 100;
+            return { text: `📈 将 ${percent}% 转化为小数:`, answer: parseFloat(answer.toFixed(3)) };
+        }
+    }
+
+    function generateRandomQuestion() {
+        let r = randomInt(1, 6);
+        switch(r) {
+            case 1: return generatePercentQuestion();
+            case 2: return generateMixedOperation();
+            case 3: return generateEquation();
+            case 4: return generateProportion();
+            case 5: return generateDecimalCalc();
+            case 6: return generateFractionToDecimal();
+            default: return generatePercentQuestion();
+        }
+    }
+
+    function loadNewQuestion() {
+        isAnsweredCorrect = false;
+        const newQ = generateRandomQuestion();
+        currentQuestion.text = newQ.text;
+        currentQuestion.answer = parseFloat(newQ.answer.toFixed(6));
+        questionTextEl.innerText = currentQuestion.text;
+        answerInput.value = '';
+        feedbackMsg.innerHTML = '✨ 新题目！输入你的答案，点击验算。';
+        feedbackMsg.style.borderLeftColor = "#2b5c8a";
+        feedbackMsg.style.backgroundColor = "#f9f9fc";
+        answerInput.focus();
+    }
+
+    function checkAnswer() {
+        let userRaw = answerInput.value.trim();
+        if (userRaw === "") {
+            feedbackMsg.innerHTML = "⚠️ 请在输入框中填写答案～";
+            feedbackMsg.style.borderLeftColor = "#e0a020";
+            return;
+        }
+        let userNumber = parseFloat(userRaw);
+        if (isNaN(userNumber)) {
+            feedbackMsg.innerHTML = "❓ 请输入有效的数字（例如 12, 3.5, 0.75）";
+            feedbackMsg.style.borderLeftColor = "#b13e3e";
+            return;
+        }
+        const correctVal = currentQuestion.answer;
+        let isCorrect = Math.abs(userNumber - correctVal) < 0.001;
+        if (isCorrect) {
+            if (!isAnsweredCorrect) {
+                currentScore++;
+                scoreCountSpan.innerText = currentScore;
+                isAnsweredCorrect = true;
+                feedbackMsg.innerHTML = `🎉 完全正确！ 答案就是 ${formatNumberForDisplay(correctVal)}。 +1分！ 🎉`;
+                feedbackMsg.style.borderLeftColor = "#2e8b57";
+                feedbackMsg.style.backgroundColor = "#e3f5ec";
+            } else {
+                feedbackMsg.innerHTML = `✅ 答案正确 (${formatNumberForDisplay(correctVal)})，但你已经答对本题啦，试试下一题吧！`;
+                feedbackMsg.style.borderLeftColor = "#2b5c8a";
+                feedbackMsg.style.backgroundColor = "#eef3fa";
+            }
+        } else {
+            let correctDisplay = formatNumberForDisplay(correctVal);
+            feedbackMsg.innerHTML = `❌ 答案不对哦！ 你的答案是 ${userRaw}，正确答案是 ${correctDisplay}。再试试下一题吧 ✍️`;
+            feedbackMsg.style.borderLeftColor = "#c95131";
+            feedbackMsg.style.backgroundColor = "#ffe9e4";
+        }
+    }
+
+    function nextQuestion() {
+        loadNewQuestion();
+    }
+
+    // 双击分数重置 (彩蛋)
+    function initResetOnDoubleClick() {
+        const scoreSpan = document.getElementById("scoreCount");
+        scoreSpan.addEventListener('dblclick', function(e) {
+            if (confirm('重置得分记录吗？')) {
+                currentScore = 0;
+                scoreCountSpan.innerText = currentScore;
+                feedbackMsg.innerHTML = "🏁 得分已重置，继续加油哦~";
+                feedbackMsg.style.borderLeftColor = "#ffb347";
+                setTimeout(() => {
+                    if (!isAnsweredCorrect) feedbackMsg.style.borderLeftColor = "#2b5c8a";
+                }, 1500);
+            }
+        });
+    }
+
+    function init() {
+        loadNewQuestion();
+        checkBtn.addEventListener("click", checkAnswer);
+        nextBtn.addEventListener("click", nextQuestion);
+        answerInput.addEventListener("keypress", function(e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                checkAnswer();
+            }
+        });
+        initResetOnDoubleClick();
+    }
+
+    init();
+</script>
+</body>
+</html>
